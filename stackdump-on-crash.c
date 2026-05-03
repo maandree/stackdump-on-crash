@@ -29,7 +29,7 @@ dump_stack(ucontext_t *ucontext)
 	const char *funcname = NULL;
 	int first = 1;
 
-	if (unw_init_local2(&cursor, ucontext, UNW_INIT_SIGNAL_FRAME))
+	if (unw_init_local2(&cursor, (unw_context_t *)ucontext, UNW_INIT_SIGNAL_FRAME))
 		goto out;
 
 	memset(&callbacks, 0, sizeof(callbacks));
